@@ -2,7 +2,7 @@
 
 A first-person horror game that runs in the browser. You came to photograph an empty house. You have a folding instant camera, a few frames of film, and no other light. Each flash shows you the room for a moment. Each print shows you what was really there.
 
-**Play it:** https://nejat15.github.io/shutter
+**Play it:** https://nejat15.github.io/Shutter/
 
 Best with headphones, in the dark. The game has bright, sudden flashes; turn on "Softer flashes" on the title screen if you need to.
 
