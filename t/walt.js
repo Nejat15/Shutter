@@ -1,0 +1,9 @@
+// plays whole shuffled runs the way a person would: walk near, look, photograph, press E. No state is set by hand except standing still.
+const V=(x,y,z)=>new g.THREE.Vector3(x,y,z), res=[];
+const lookAt=p=>{const c=g.P.pos;g.P.yaw=Math.atan2(c.x-p.x,c.z-p.z);g.P.pitch=Math.atan2(p.y-1.6,Math.hypot(c.x-p.x,c.z-p.z));};
+const standFor=(p,min,max,stop)=>{g.flood(g.P.pos.x,g.P.pos.z);let b=null,bd=1e9;for(const i of g.far){const x=g.cx(i),z=g.cz(i),d=Math.hypot(x-p.x,1.6-p.y,z-p.z),h=Math.hypot(x-p.x,z-p.z);if(d>max||h<min||g.blocked(V(x,1.6,z),p,stop))continue;if(Math.abs(d-(min+max)/2)<bd){bd=Math.abs(d-(min+max)/2);b=i;}}if(b===null)return false;g.P.pos.set(g.cx(b),0,g.cz(b));lookAt(p);return true;};
+const ok=()=>{if(g.G.state==='wait'){g.G.state='play';document.body.dataset.s='play'}};const wait=s=>{ok();for(let i=0;i<s*30;i++){g.T.mode='away';g.T.t=99;g.update(1/30);}};
+const snap=(p,min=1.4,max=4)=>{if(!standFor(p,min,max,.35))return false;g.G.film=Math.max(2,g.G.film);wait(2.2);lookAt(p);g.update(1/60);g.shoot();g.frame(.001);wait(4.2);return true;};
+const press=(kind,f=()=>true)=>{ok();const it=g.items.find(i=>i.kind===kind&&i.zone===g.G.zone&&i.on&&f(i));if(!it)return 'none '+kind;const st=['hide','go','door'].includes(kind)?.9:.28;if(!standFor(it.p,.35,kind==='go'?2:1.7,st))return 'cannot reach '+kind;wait(.2);lookAt(it.p);g.update(1/60);g.scan();if(g.focus!==it)return 'not focused '+kind+' got '+(g.focus&&g.focus.kind);g.use();return true;};
+for(let w=0;w<4;w++)for(let tr=0;tr<3;tr++){ g.begin(); g.G.L.fam.walter=w; g.layout(); g.G.spookT=1e9; const sp=g.SPOTS.walter[w]; g.enter(sp.z,...({house:[10,16.7],up:[28,9.2],down:[23,17.7]})[sp.z],0); if(sp.z==='down')g.realise('bridge',true); g.nav(); const p=g.spirits.walter.g.getWorldPosition(V(0,0,0)); p.y=g.spirits.walter.h; const ok=snap(p,1.2,4); res.push([w,tr,ok,!!g.G.caught.walter, g.P.pos.toArray().map(v=>+v.toFixed(2))]); }
+return res;

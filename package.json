@@ -1,0 +1,15 @@
+{
+  "name": "shutter",
+  "description": "A first-person horror game in the browser: an old house, a folding instant camera, and a flash that is the only light you have.",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs dev"
+  },
+  "dependencies": {
+    "@fontsource/archivo": "^5.3.1",
+    "@fontsource/covered-by-your-grace": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0"
+  },
+  "private": true
+}

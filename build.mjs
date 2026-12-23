@@ -1,0 +1,7 @@
+import { build } from 'esbuild'; import fs from 'fs';
+fs.mkdirSync('dist', { recursive: true });
+const dev = process.argv[2] === 'dev', F = 'node_modules/@fontsource/', b64 = f => 'data:font/woff2;base64,' + fs.readFileSync(F + f).toString('base64');
+const r = await build({ entryPoints: ['src/main.js'], bundle: true, minify: !dev, write: false, format: 'iife', target: 'es2022', define: { __DEV__: String(dev) }, legalComments: 'none', alias: { 'three/addons': './node_modules/three/examples/jsm' } });
+let js = r.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
+let h = fs.readFileSync('src/index.html', 'utf8').replace('__GRACE__', b64('covered-by-your-grace/files/covered-by-your-grace-latin-400-normal.woff2')).replace('__ARCH5__', b64('archivo/files/archivo-latin-500-normal.woff2')).replace('__ARCH6__', b64('archivo/files/archivo-latin-600-normal.woff2'));
+h = h.replace('/*__JS__*/', () => js); fs.writeFileSync(dev ? 'dist/dev.html' : 'dist/index.html', h); fs.cpSync('snd', 'dist/snd', { recursive: true }); fs.mkdirSync('dist/models', { recursive: true }); for (const f of fs.readdirSync('models')) if (f.endsWith('.glb')) fs.copyFileSync('models/' + f, 'dist/models/' + f); fs.writeFileSync('dist/models/pack.js', 'self.__MODELS={' + fs.readdirSync('models').filter(f => f.endsWith('.glb')).map(f => JSON.stringify(f.slice(0, -4)) + ':"' + fs.readFileSync('models/' + f).toString('base64') + '"').join(',\n') + '};'); console.log(dev ? 'dev' : 'prod', (h.length / 1024 | 0) + ' KB');

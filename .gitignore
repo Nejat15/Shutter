@@ -1,0 +1,12 @@
+node_modules/
+dist/
+out/
+v1/
+v2/
+v3/
+models/measure.json
+# test renders and scratch files
+t/*
+!t/*.js
+!t/*.py
+!t/*.sh
